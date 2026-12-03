@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.request import Request, urlopen
 
-from . import classify, curated, feeds, grantsgov
+from . import classify, curated, feeds, grantsgov, plain_list
 from . import stemedplus_disciplines
 from .disciplines import DISCIPLINES
 from .http import USER_AGENT
@@ -109,7 +109,8 @@ def run(out: Path, previous: Optional[str], today: dt.date, fetch_federal=grants
     out.mkdir(parents=True, exist_ok=True)
     (out / "opportunities.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
                                             encoding="utf-8")
-    shutil.copyfile(ROOT / "site" / "index.html", out / "index.html")
+    index_html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    (out / "index.html").write_text(plain_list.fill(index_html, items), encoding="utf-8")
     for name in ("stemedplus-commons-logo.png", "stemedplus-commons-logo-white.png", "stemedplus-theme.css", "manrope.woff"):
         shutil.copyfile(ROOT / "site" / name, out / name)
     feeds.write_rss(out / "feeds" / "new.xml", items, site, now)
