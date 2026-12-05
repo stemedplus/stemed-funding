@@ -9,6 +9,7 @@ body:
         Thanks! Federal calls posted on Grants.gov are collected automatically, so this form is mainly for
         foundations, professional societies, and state or regional programs. A maintainer checks the
         funder's page before listing it.
+        Once a maintainer adds it, it shows on the board within 24 hours (the board updates once a day).
   - type: input
     id: name
     attributes: {label: "Program name", placeholder: "e.g. Research Grants on Education: Small"}

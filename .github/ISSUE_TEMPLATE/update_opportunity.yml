@@ -3,6 +3,10 @@ description: A deadline, amount, link, or other detail that is wrong or out of d
 title: "Update: "
 labels: ["update opportunity"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Once a maintainer makes the change, it shows on the board within 24 hours (the board updates once a day).
   - type: input
     id: listing
     attributes: {label: "Which listing?", description: "Program name, or the file in opportunities/ if you know it."}
